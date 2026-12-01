@@ -11,7 +11,7 @@ Requisitos: Elixir 1.17 o superior (probado en 1.17, 1.18 y 1.20), sin dependenc
    ```elixir
    def deps do
      [
-       {:ex_placa_peru, github: "arlhey87/ex_placa_peru", tag: "0.1.1"}
+       {:ex_placa_peru, github: "arlhey87/ex_placa_peru", tag: "0.2.0"}
      ]
    end
    ```
@@ -21,19 +21,22 @@ Requisitos: Elixir 1.17 o superior (probado en 1.17, 1.18 y 1.20), sin dependenc
 ## Uso
 ```elixir
 ExPlacaPeru.normalizar(" abc-0123 ")           #=> "ABC0123"
-ExPlacaPeru.clasificar("ABC-0123")             #=> {:ok, %{placa: "ABC0123", tipo: :menor_nuevo, oficial: true, provisional: true}}
+ExPlacaPeru.clasificar("ABC-0123")             #=> {:ok, %{placa: "ABC0123", tipo: :menor_nuevo, oficial: true, provisional: true, categoria: :moto}}
 ExPlacaPeru.clasificar("xx")                   #=> {:error, :formato_invalido}
 ExPlacaPeru.valida?("ABCDEF")                  #=> true  (tolerada)
 ExPlacaPeru.valida?("ABCDEF", estricto: true)  #=> false (solo formatos oficiales)
+ExPlacaPeru.clasificar("C5-4481")              #=> {:ok, %{... categoria: :moto}}  (la posición del guion desempata)
+ExPlacaPeru.compatible?(:auto, :moto)          #=> false (:indeterminada encaja con cualquiera)
 ExPlacaPeru.formatear("12345P")                #=> {:ok, "12-345P"}
 ```
 
 | Función | Devuelve |
 |---|---|
 | `normalizar/1` | Cadena en mayúsculas sin espacios, puntos ni guiones (`""` si es `nil`) |
-| `clasificar/1,2` | `{:ok, %{placa, tipo, oficial, provisional}}` o `{:error, :formato_invalido}`; opción `estricto: true` |
+| `clasificar/1,2` | `{:ok, %{placa, tipo, oficial, provisional, categoria}}` o `{:error, :formato_invalido}`; opción `estricto: true` |
 | `valida?/1,2` | `true` o `false` |
-| `formatear/1` | `{:ok, placa_con_guion}` (solo oficiales) o `{:error, :formato_invalido}` |
+| `compatible?/2` | `true` si la categoría de la placa encaja con la esperada (`:moto` o `:auto`); con `nil` siempre `true` |
+| `formatear/1` | `{:ok, placa_con_guion}` (2-4 moto, 3-3 auto, 3-4 de 7 caracteres; sin guion si es ambigua) o `{:error, :formato_invalido}` |
 
 Ejemplo en un controlador de Phoenix:
 
@@ -45,6 +48,18 @@ def show(conn, %{"placa" => placa}) do
   end
 end
 ```
+
+## Categoría del vehículo (moto o auto)
+`clasificar` devuelve también `categoria`, útil cuando el sistema distingue motos de autos:
+
+| `categoria` | Cuándo |
+|---|---|
+| `moto` | `menor_2008`, `menor_nuevo`, `menor_excepcional`, la especial de 7 caracteres y los tolerados que solo encajan como moto (`1234A5`) |
+| `auto` | `liviano_pesado`, la especial de 6 caracteres y los tolerados que solo encajan como auto (`ABCDEF`) |
+| `indeterminada` | La placa de 6 caracteres encaja como las dos (`A12345`, `1A2345`) y la entrada no trae guion |
+
+Si la entrada trae guion o espacio, su posición desempata las de 6 caracteres: `C5-4481` es moto (2+4) y `C54-481` es auto (3+3). `formatear` usa la misma pista.
+Para comprobar la categoría esperada hay una función de compatibilidad: la `indeterminada` encaja con cualquiera.
 
 ## Arquitectura
 Cómo se clasifica una placa (arriba) y cómo encajan los componentes (abajo). Los SVG están en [`docs/diagrams/`](docs/diagrams/) y se adaptan al tema claro u oscuro.
@@ -63,7 +78,7 @@ Cómo se clasifica una placa (arriba) y cómo encajan los componentes (abajo). L
 | `especial` | `EPA-123`, `EEX-123`, `EPA-1234` | DS 017-2008-MTC art. 10 y DS 021-2024-MTC art. 10 |
 | `tolerado` | `ABCDEF`, `ABC01L`, `123456`, `1234A5` | sin respaldo en el texto leído; `estricto` lo rechaza |
 
-`formatear` solo pone guion a las oficiales; las toleradas son ambiguas (3+3 o 2+4). El primer carácter de zona es cualquier letra salvo `E` y `Ñ`; los 4 dígitos
+`formatear` pone guion según la categoría (2-4 moto, 3-3 auto, 3-4 de 7 caracteres); si es ambigua sale sin guion. El primer carácter de zona es cualquier letra salvo `E` y `Ñ`; los 4 dígitos
 del formato nuevo pueden empezar con cero. **Cronología de las normas, regex, zonas y documentos descargados: [`docs/NORMATIVA.md`](docs/NORMATIVA.md).**
 
 **Provisional** significa que la norma no cierra su vigencia: el formato de 7 caracteres se deduce vigente desde el 2026-12-01 y los excepcionales vencieron el 2026-11-30,

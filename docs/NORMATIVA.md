@@ -44,7 +44,10 @@ Regex sobre la placa normalizada (mayúsculas, sin guion ni espacios). La escrit
   emergencia `U`; gracia (consular, diplomática, misión internacional, técnico-administrativo) `C`, `D`, `M`, `T`, `A`; temporal `Z`. La librería acepta cualquier par de letras porque
   los códigos de reserva cambian por resolución directorial.
 - **Ambigüedad sin guion:** una placa de 6 caracteres puede leerse de dos formas. `AB1234` es `AB-1234` (menor 2008) o `AB1-234` (serie alfanumérica de livianos); `A12345` es
-  `A12-345` o `A1-2345`. La librería los clasifica como `menor_2008` y `liviano_pesado` respectivamente y, al quitar el guion al normalizar, no distingue la intención.
+  `A12-345` o `A1-2345`. La librería los clasifica como `menor_2008` y `liviano_pesado` respectivamente y, al quitar el guion al normalizar, no distingue la intención. Si la entrada trae
+  guion o espacio, su posición desempata la `categoria` (`C5-4481` es moto, `C54-481` es auto) y `formatear` la respeta; el `tipo` no cambia.
+- **Categoría del vehículo:** las placas de vehículos menores (categoría L: motos y mototaxis) son `moto`; las de livianos y pesados son `auto`; la especial de 7 caracteres es `moto` y la de 6 es `auto`.
+  Los formatos de 6 caracteres que encajan como moto y como auto a la vez (`A12345`, `1A2345`) quedan `indeterminada`.
 - **Convivencia:** los formatos de 6 y de 7 caracteres circulan a la vez; no se restringe por fecha de matrícula.
 - **Provisional** quiere decir que su vigencia no está cerrada por la norma: el de 7 caracteres se deduce vigente desde el 01-12-2026 y los excepcionales vencieron el 30-11-2026
   (no se halló prórroga posterior), pero las placas ya entregadas siguen circulando.

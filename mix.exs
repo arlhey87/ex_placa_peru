@@ -4,7 +4,7 @@ defmodule ExPlacaPeru.MixProject do
   def project do
     [
       app: :ex_placa_peru,
-      version: "0.1.1",
+      version: "0.2.0",
       elixir: "~> 1.17",
       deps: [
         {:jason, "~> 1.4", only: :test},

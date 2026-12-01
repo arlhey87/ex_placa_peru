@@ -22,7 +22,8 @@ defmodule ExPlacaPeruTest do
                   placa: @c["placa"],
                   tipo: String.to_atom(@c["tipo"]),
                   oficial: @c["oficial"],
-                  provisional: @c["provisional"]
+                  provisional: @c["provisional"],
+                  categoria: String.to_atom(@c["categoria"])
                 }}
 
       assert ExPlacaPeru.formatear(@c["entrada"]) == {:ok, @c["formato"]}
@@ -44,5 +45,12 @@ defmodule ExPlacaPeruTest do
 
   test "sin estricto, los tolerados son validos" do
     for e <- @v["estrictoInvalidas"], do: assert(ExPlacaPeru.valida?(e), e)
+  end
+
+  test "compatible?: la indeterminada encaja con cualquiera y sin esperada siempre encaja" do
+    for [placa, esperada, ok] <- @v["compatibles"] do
+      esperada = esperada && String.to_atom(esperada)
+      assert ExPlacaPeru.compatible?(String.to_atom(placa), esperada) == ok, "#{placa} vs #{esperada}"
+    end
   end
 end

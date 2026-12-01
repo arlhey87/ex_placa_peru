@@ -67,8 +67,8 @@
 <text class="lbl" x="442" y="422" text-anchor="middle">no</text>
 <rect class="ok" x="40" y="530" width="400" height="70" rx="8"/>
 <text class="t" x="240" y="553" text-anchor="middle">válida</text>
-<text class="c" x="240" y="572" text-anchor="middle">{ placa, tipo, oficial, provisional }</text>
-<text class="s" x="240" y="590" text-anchor="middle">un tolerado sale con oficial: false</text>
+<text class="c" x="240" y="572" text-anchor="middle">{ placa, tipo, oficial, provisional, categoria }</text>
+<text class="s" x="240" y="590" text-anchor="middle">categoria: moto · auto · indeterminada (el guion desempata)</text>
 <rect class="bad" x="480" y="530" width="400" height="70" rx="8"/>
 <text class="t" x="680" y="553" text-anchor="middle">inválida</text>
 <text class="c" x="680" y="572" text-anchor="middle">null  ·  {:error, :formato_invalido}</text>
@@ -81,6 +81,6 @@
 <text class="lbl" x="112" y="410" text-anchor="start">coincide un oficial</text>
 <rect class="acc" x="40" y="625" width="840" height="54" rx="8"/>
 <text class="t" x="460" y="648" text-anchor="middle">formatear</text>
-<text class="s" x="460" y="668" text-anchor="middle">guion solo en las oficiales: 3-3 (ABC-123) · 2-4 (AB-1234, 12-345P) · 3-4 (ABC-0123); las toleradas salen sin guion</text>
+<text class="s" x="460" y="668" text-anchor="middle">guion según la categoría: 3-3 auto (ABC-123) · 2-4 moto (AB-1234) · 3-4 de 7 (ABC-0123); si es ambigua, sin guion</text>
 <path class="arrow" d="M240,600 L240,625"/>
 </svg>

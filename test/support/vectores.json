@@ -25,6 +25,7 @@
       "tipo": "liviano_pesado",
       "oficial": true,
       "provisional": false,
+      "categoria": "auto",
       "formato": "ABC-123"
     },
     {
@@ -33,6 +34,7 @@
       "tipo": "liviano_pesado",
       "oficial": true,
       "provisional": false,
+      "categoria": "auto",
       "formato": "XYZ-999"
     },
     {
@@ -41,6 +43,7 @@
       "tipo": "menor_2008",
       "oficial": true,
       "provisional": false,
+      "categoria": "moto",
       "formato": "AB-1234"
     },
     {
@@ -49,6 +52,7 @@
       "tipo": "menor_nuevo",
       "oficial": true,
       "provisional": true,
+      "categoria": "moto",
       "formato": "ACB-0000"
     },
     {
@@ -57,6 +61,7 @@
       "tipo": "menor_excepcional",
       "oficial": true,
       "provisional": true,
+      "categoria": "moto",
       "formato": "12-345P"
     },
     {
@@ -65,6 +70,7 @@
       "tipo": "menor_excepcional",
       "oficial": true,
       "provisional": true,
+      "categoria": "moto",
       "formato": "12-34AB"
     },
     {
@@ -73,6 +79,7 @@
       "tipo": "especial",
       "oficial": true,
       "provisional": false,
+      "categoria": "auto",
       "formato": "EEX-123"
     },
     {
@@ -81,6 +88,7 @@
       "tipo": "especial",
       "oficial": true,
       "provisional": false,
+      "categoria": "moto",
       "formato": "EXX-1234"
     },
     {
@@ -89,6 +97,7 @@
       "tipo": "liviano_pesado",
       "oficial": true,
       "provisional": false,
+      "categoria": "auto",
       "formato": "A1B-234"
     },
     {
@@ -97,7 +106,8 @@
       "tipo": "tolerado",
       "oficial": false,
       "provisional": false,
-      "formato": "ABCDEF"
+      "categoria": "auto",
+      "formato": "ABC-DEF"
     },
     {
       "entrada": "A12345",
@@ -105,6 +115,7 @@
       "tipo": "liviano_pesado",
       "oficial": true,
       "provisional": false,
+      "categoria": "indeterminada",
       "formato": "A12-345"
     },
     {
@@ -113,7 +124,8 @@
       "tipo": "tolerado",
       "oficial": false,
       "provisional": false,
-      "formato": "1234A5"
+      "categoria": "moto",
+      "formato": "12-34A5"
     },
     {
       "entrada": "1A2345",
@@ -121,6 +133,7 @@
       "tipo": "tolerado",
       "oficial": false,
       "provisional": false,
+      "categoria": "indeterminada",
       "formato": "1A2345"
     },
     {
@@ -129,6 +142,7 @@
       "tipo": "menor_nuevo",
       "oficial": true,
       "provisional": true,
+      "categoria": "moto",
       "formato": "ABC-0123"
     },
     {
@@ -137,6 +151,7 @@
       "tipo": "menor_nuevo",
       "oficial": true,
       "provisional": true,
+      "categoria": "moto",
       "formato": "GBC-0123"
     },
     {
@@ -145,6 +160,7 @@
       "tipo": "especial",
       "oficial": true,
       "provisional": false,
+      "categoria": "moto",
       "formato": "EPA-1234"
     },
     {
@@ -153,6 +169,7 @@
       "tipo": "menor_excepcional",
       "oficial": true,
       "provisional": true,
+      "categoria": "moto",
       "formato": "12-345E"
     },
     {
@@ -161,7 +178,8 @@
       "tipo": "tolerado",
       "oficial": false,
       "provisional": false,
-      "formato": "1BC123"
+      "categoria": "auto",
+      "formato": "1BC-123"
     },
     {
       "entrada": "ABC01L",
@@ -169,7 +187,62 @@
       "tipo": "tolerado",
       "oficial": false,
       "provisional": false,
-      "formato": "ABC01L"
+      "categoria": "auto",
+      "formato": "ABC-01L"
+    },
+    {
+      "entrada": "123456",
+      "placa": "123456",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "categoria": "auto",
+      "formato": "123-456"
+    },
+    {
+      "entrada": "C5-4481",
+      "placa": "C54481",
+      "tipo": "liviano_pesado",
+      "oficial": true,
+      "provisional": false,
+      "categoria": "moto",
+      "formato": "C5-4481"
+    },
+    {
+      "entrada": "C54-481",
+      "placa": "C54481",
+      "tipo": "liviano_pesado",
+      "oficial": true,
+      "provisional": false,
+      "categoria": "auto",
+      "formato": "C54-481"
+    },
+    {
+      "entrada": "C54481",
+      "placa": "C54481",
+      "tipo": "liviano_pesado",
+      "oficial": true,
+      "provisional": false,
+      "categoria": "indeterminada",
+      "formato": "C54-481"
+    },
+    {
+      "entrada": "1A-2345",
+      "placa": "1A2345",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "categoria": "moto",
+      "formato": "1A-2345"
+    },
+    {
+      "entrada": "1A2-345",
+      "placa": "1A2345",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "categoria": "auto",
+      "formato": "1A2-345"
     }
   ],
   "invalidas": [
@@ -204,5 +277,42 @@
     "EEX123",
     "A1B234",
     "A12345"
+  ],
+  "compatibles": [
+    [
+      "moto",
+      "moto",
+      true
+    ],
+    [
+      "auto",
+      "moto",
+      false
+    ],
+    [
+      "indeterminada",
+      "moto",
+      true
+    ],
+    [
+      "moto",
+      "auto",
+      false
+    ],
+    [
+      "auto",
+      "auto",
+      true
+    ],
+    [
+      "auto",
+      null,
+      true
+    ],
+    [
+      "moto",
+      null,
+      true
+    ]
   ]
 }
