@@ -1,0 +1,190 @@
+{
+  "_nota": "Vectores compartidos entre placa-peru (Node) y ex_placa_peru (Elixir). Normativa: docs/NORMATIVA.md.",
+  "normalizar": [
+    [
+      "ABC-123",
+      "ABC123"
+    ],
+    [
+      " abc 123 ",
+      "ABC123"
+    ],
+    [
+      "ab.12-34",
+      "AB1234"
+    ],
+    [
+      "",
+      ""
+    ]
+  ],
+  "clasificar": [
+    {
+      "entrada": "ABC-123",
+      "placa": "ABC123",
+      "tipo": "liviano_pesado",
+      "oficial": true,
+      "provisional": false,
+      "formato": "ABC-123"
+    },
+    {
+      "entrada": "xyz999",
+      "placa": "XYZ999",
+      "tipo": "liviano_pesado",
+      "oficial": true,
+      "provisional": false,
+      "formato": "XYZ-999"
+    },
+    {
+      "entrada": "AB-1234",
+      "placa": "AB1234",
+      "tipo": "menor_2008",
+      "oficial": true,
+      "provisional": false,
+      "formato": "AB-1234"
+    },
+    {
+      "entrada": "ACB-0000",
+      "placa": "ACB0000",
+      "tipo": "menor_nuevo",
+      "oficial": true,
+      "provisional": true,
+      "formato": "ACB-0000"
+    },
+    {
+      "entrada": "12-345P",
+      "placa": "12345P",
+      "tipo": "menor_excepcional",
+      "oficial": true,
+      "provisional": true,
+      "formato": "12-345P"
+    },
+    {
+      "entrada": "1234AB",
+      "placa": "1234AB",
+      "tipo": "menor_excepcional",
+      "oficial": true,
+      "provisional": true,
+      "formato": "12-34AB"
+    },
+    {
+      "entrada": "EEX-123",
+      "placa": "EEX123",
+      "tipo": "especial",
+      "oficial": true,
+      "provisional": false,
+      "formato": "EEX-123"
+    },
+    {
+      "entrada": "EXX-1234",
+      "placa": "EXX1234",
+      "tipo": "especial",
+      "oficial": true,
+      "provisional": false,
+      "formato": "EXX-1234"
+    },
+    {
+      "entrada": "A1B-234",
+      "placa": "A1B234",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "A1B234"
+    },
+    {
+      "entrada": "ABCDEF",
+      "placa": "ABCDEF",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "ABCDEF"
+    },
+    {
+      "entrada": "A12345",
+      "placa": "A12345",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "A12345"
+    },
+    {
+      "entrada": "1234A5",
+      "placa": "1234A5",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "1234A5"
+    },
+    {
+      "entrada": "1A2345",
+      "placa": "1A2345",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "1A2345"
+    },
+    {
+      "entrada": "ABC-0123",
+      "placa": "ABC0123",
+      "tipo": "menor_nuevo",
+      "oficial": true,
+      "provisional": true,
+      "formato": "ABC-0123"
+    },
+    {
+      "entrada": "gbc0123",
+      "placa": "GBC0123",
+      "tipo": "menor_nuevo",
+      "oficial": true,
+      "provisional": true,
+      "formato": "GBC-0123"
+    },
+    {
+      "entrada": "EPA 1234",
+      "placa": "EPA1234",
+      "tipo": "especial",
+      "oficial": true,
+      "provisional": false,
+      "formato": "EPA-1234"
+    },
+    {
+      "entrada": "1234-5E",
+      "placa": "12345E",
+      "tipo": "menor_excepcional",
+      "oficial": true,
+      "provisional": true,
+      "formato": "12-345E"
+    }
+  ],
+  "invalidas": [
+    null,
+    "",
+    "   ",
+    "ABC12",
+    "ABC-12345",
+    "ABCDEFG",
+    "ÑBC123",
+    "AB_123",
+    "AB-12",
+    "ABC1234567",
+    "EBC123X",
+    "AÑC0123",
+    "ABC01234",
+    "1234-5Ñ"
+  ],
+  "estrictoInvalidas": [
+    "A1B234",
+    "ABCDEF",
+    "A12345",
+    "1234A5",
+    "1A2345",
+    "123456"
+  ],
+  "estrictoValidas": [
+    "ABC123",
+    "AB1234",
+    "ACB0000",
+    "12345P",
+    "EEX123"
+  ]
+}

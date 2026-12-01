@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" role="img" aria-labelledby="t d">
+<title id="t">Componentes de las librerías de placas de Perú</title><desc id="d">Una aplicación usa la librería Elixir o la Node.js; ambas comparten los vectores de prueba y salen de la normativa oficial.</desc>
+
+  <style>
+    :root { --bg:#ffffff; --box:#f3f6fb; --line:#5b6b85; --text:#1b2433; --muted:#5b6b85; --ok:#e3f5e8; --okl:#2f8a4b; --warn:#fff2d9; --warnl:#b7791f; --bad:#fde8e8; --badl:#c0392b; --acc:#e6eefc; --accl:#2f5fd0; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1624; --box:#18233a; --line:#8fa0bd; --text:#e6ecf7; --muted:#9fb0cc; --ok:#173826; --okl:#5cc07d; --warn:#3a2f14; --warnl:#e0b050; --bad:#3d1d1d; --badl:#ef7a6c; --acc:#1b2c52; --accl:#7fa6ff; } }
+    .bg { fill: var(--bg); }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+    .ok { fill: var(--ok); stroke: var(--okl); stroke-width: 1.5; }
+    .warn { fill: var(--warn); stroke: var(--warnl); stroke-width: 1.5; }
+    .bad { fill: var(--bad); stroke: var(--badl); stroke-width: 1.5; }
+    .acc { fill: var(--acc); stroke: var(--accl); stroke-width: 1.5; }
+    .grp { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 6 4; }
+    .t { fill: var(--text); font: 600 15px 'Segoe UI', Arial, sans-serif; }
+    .s { fill: var(--muted); font: 12.5px 'Segoe UI', Arial, sans-serif; }
+    .c { fill: var(--text); font: 12px Consolas, 'Courier New', monospace; }
+    .arrow { stroke: var(--line); stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+    .lbl { fill: var(--muted); font: italic 12px 'Segoe UI', Arial, sans-serif; }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97ad"/></marker></defs>
+
+<rect class="bg" width="920" height="540"/>
+<text class="t" x="460" y="30" text-anchor="middle">Componentes</text>
+<rect class="box" x="40" y="70" width="240" height="150" rx="8"/>
+<text class="t" x="160" y="98" text-anchor="middle">Tu aplicación</text>
+<text class="s" x="160" y="126" text-anchor="middle">Elixir / Phoenix</text>
+<text class="s" x="160" y="146" text-anchor="middle">Node.js / TypeScript</text>
+<text class="s" x="160" y="170" text-anchor="middle">formularios, APIs, importación</text>
+<text class="s" x="160" y="188" text-anchor="middle">de archivos, scrapers…</text>
+<rect class="acc" x="340" y="70" width="260" height="150" rx="8"/>
+<text class="t" x="470" y="96" text-anchor="middle">Librerías</text>
+<rect class="ok" x="358" y="108" width="224" height="44" rx="8"/>
+<text class="t" x="470" y="127" text-anchor="middle">ex_placa_peru</text>
+<text class="s" x="470" y="144" text-anchor="middle">Hex · mix · ExUnit</text>
+<rect class="ok" x="358" y="160" width="224" height="44" rx="8"/>
+<text class="t" x="470" y="179" text-anchor="middle">placa-peru</text>
+<text class="s" x="470" y="196" text-anchor="middle">npm · node:test</text>
+<path class="arrow" d="M280,145 L340,145"/>
+<text class="lbl" x="310" y="137" text-anchor="middle">usa</text>
+<rect class="box" x="660" y="70" width="220" height="150" rx="8"/>
+<text class="t" x="770" y="98" text-anchor="middle">API pública</text>
+<text class="c" x="770" y="126" text-anchor="middle">normalizar(placa)</text>
+<text class="c" x="770" y="148" text-anchor="middle">clasificar(placa, opciones)</text>
+<text class="c" x="770" y="170" text-anchor="middle">esValida / valida?(placa)</text>
+<text class="c" x="770" y="192" text-anchor="middle">formatear(placa)</text>
+<path class="arrow" d="M600,145 L660,145"/>
+<rect class="warn" x="340" y="290" width="260" height="66" rx="8"/>
+<text class="t" x="470" y="316" text-anchor="middle">vectores.json</text>
+<text class="s" x="470" y="336" text-anchor="middle">los mismos casos de prueba en ambas</text>
+<path class="arrow" d="M420,290 L420,220"/>
+<path class="arrow" d="M520,290 L520,220"/>
+<text class="lbl" x="470" y="262" text-anchor="middle">paridad</text>
+<rect class="grp" x="40" y="390" width="840" height="130" rx="12"/>
+<text class="t" x="460" y="412" text-anchor="middle">Fuente de verdad: normativa oficial peruana</text>
+<rect class="box" x="60" y="428" width="250" height="76" rx="8"/>
+<text class="t" x="185" y="452" text-anchor="middle">docs/NORMATIVA.md</text>
+<text class="s" x="185" y="472" text-anchor="middle">cronología, formatos, regex, zonas</text>
+<text class="s" x="185" y="490" text-anchor="middle">y ejemplos</text>
+<rect class="box" x="335" y="428" width="250" height="76" rx="8"/>
+<text class="t" x="460" y="452" text-anchor="middle">docs/normativa/</text>
+<text class="s" x="460" y="472" text-anchor="middle">DS 017-2008 · DS 021-2024 · DS 021-2025</text>
+<text class="s" x="460" y="490" text-anchor="middle">RD 006 y 0012-2026 · DS 021-2026</text>
+<rect class="box" x="610" y="428" width="250" height="76" rx="8"/>
+<text class="t" x="735" y="452" text-anchor="middle">docs/diagrams/</text>
+<text class="s" x="735" y="472" text-anchor="middle">este diagrama y el de flujo</text>
+<path class="arrow" d="M470,390 L470,356"/>
+<text class="lbl" x="540" y="378" text-anchor="middle">se traduce en</text>
+</svg>

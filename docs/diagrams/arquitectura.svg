@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" width="920" height="700" role="img" aria-labelledby="t d">
+<title id="t">Flujo de clasificación de una placa peruana</title><desc id="d">La entrada se normaliza, se compara con los formatos oficiales por prioridad y, si no es modo estricto, con los tolerados.</desc>
+
+  <style>
+    :root { --bg:#ffffff; --box:#f3f6fb; --line:#5b6b85; --text:#1b2433; --muted:#5b6b85; --ok:#e3f5e8; --okl:#2f8a4b; --warn:#fff2d9; --warnl:#b7791f; --bad:#fde8e8; --badl:#c0392b; --acc:#e6eefc; --accl:#2f5fd0; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1624; --box:#18233a; --line:#8fa0bd; --text:#e6ecf7; --muted:#9fb0cc; --ok:#173826; --okl:#5cc07d; --warn:#3a2f14; --warnl:#e0b050; --bad:#3d1d1d; --badl:#ef7a6c; --acc:#1b2c52; --accl:#7fa6ff; } }
+    .bg { fill: var(--bg); }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+    .ok { fill: var(--ok); stroke: var(--okl); stroke-width: 1.5; }
+    .warn { fill: var(--warn); stroke: var(--warnl); stroke-width: 1.5; }
+    .bad { fill: var(--bad); stroke: var(--badl); stroke-width: 1.5; }
+    .acc { fill: var(--acc); stroke: var(--accl); stroke-width: 1.5; }
+    .grp { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 6 4; }
+    .t { fill: var(--text); font: 600 15px 'Segoe UI', Arial, sans-serif; }
+    .s { fill: var(--muted); font: 12.5px 'Segoe UI', Arial, sans-serif; }
+    .c { fill: var(--text); font: 12px Consolas, 'Courier New', monospace; }
+    .arrow { stroke: var(--line); stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+    .lbl { fill: var(--muted); font: italic 12px 'Segoe UI', Arial, sans-serif; }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97ad"/></marker></defs>
+
+<rect class="bg" width="920" height="700"/>
+<text class="t" x="460" y="30" text-anchor="middle">Flujo de clasificación de una placa de Perú</text>
+<rect class="box" x="40" y="55" width="250" height="56" rx="8"/>
+<text class="t" x="165" y="79" text-anchor="middle">Entrada</text>
+<text class="s" x="165" y="99" text-anchor="middle">cadena, nil/null, con guion o espacios</text>
+<rect class="acc" x="330" y="55" width="300" height="56" rx="8"/>
+<text class="t" x="480" y="79" text-anchor="middle">normalizar</text>
+<text class="s" x="480" y="99" text-anchor="middle">quita espacios, puntos y guiones · MAYÚSCULAS</text>
+<rect class="box" x="670" y="55" width="210" height="56" rx="8"/>
+<text class="t" x="775" y="79" text-anchor="middle">vacía</text>
+<text class="s" x="775" y="99" text-anchor="middle">→ inválida</text>
+<path class="arrow" d="M290,83 L330,83"/>
+<path class="arrow" d="M630,83 L670,83"/>
+<rect class="grp" x="40" y="135" width="840" height="245" rx="12"/>
+<text class="t" x="460" y="158" text-anchor="middle">Formatos oficiales · se prueban en este orden y gana el primero que coincide</text>
+<rect class="ok" x="60" y="172" width="800" height="36" rx="6"/>
+<text class="t" x="78" y="195" text-anchor="start">especial</text>
+<text class="c" x="290" y="195" text-anchor="start">^E[A-Z]{2}[0-9]{3,4}$</text>
+<text class="s" x="560" y="195" text-anchor="start">EPA-123 · EPA-1234</text>
+<rect class="ok" x="60" y="212" width="800" height="36" rx="6"/>
+<text class="t" x="78" y="235" text-anchor="start">liviano_pesado</text>
+<text class="c" x="290" y="235" text-anchor="start">^[A-DF-Z][A-Z]{2}[0-9]{3}$</text>
+<text class="s" x="560" y="235" text-anchor="start">ABC-123</text>
+<rect class="ok" x="60" y="252" width="800" height="36" rx="6"/>
+<text class="t" x="78" y="275" text-anchor="start">menor_2008</text>
+<text class="c" x="290" y="275" text-anchor="start">^[A-DF-Z][A-Z][0-9]{4}$</text>
+<text class="s" x="560" y="275" text-anchor="start">AB-1234</text>
+<rect class="warn" x="60" y="292" width="800" height="36" rx="6"/>
+<text class="t" x="78" y="315" text-anchor="start">menor_nuevo</text>
+<text class="c" x="290" y="315" text-anchor="start">^[A-DF-Z][A-Z]{2}[0-9]{4}$</text>
+<text class="s" x="560" y="315" text-anchor="start">ABC-0123  (provisional)</text>
+<rect class="warn" x="60" y="332" width="800" height="36" rx="6"/>
+<text class="t" x="78" y="355" text-anchor="start">menor_excepcional</text>
+<text class="c" x="290" y="355" text-anchor="start">^[0-9]{4}[0-9A-Z][A-Z]$</text>
+<text class="s" x="560" y="355" text-anchor="start">12-345P  (provisional)</text>
+<path class="arrow" d="M480,111 L480,135"/>
+<polygon class="warn" points="260,390.0 385.0,430 260,470.0 135.0,430"/>
+<text class="t" x="260" y="426" text-anchor="middle">¿modo estricto?</text>
+<text class="c" x="260" y="444" text-anchor="middle">estricto: true</text>
+<path class="arrow" d="M260,380 L260,390"/>
+<text class="lbl" x="330" y="392" text-anchor="middle">sin coincidencia</text>
+<rect class="box" x="500" y="400" width="380" height="60" rx="8"/>
+<text class="t" x="690" y="423" text-anchor="middle">tolerados (5 formas de uso extendido)</text>
+<text class="s" x="690" y="443" text-anchor="middle">A1B-234 · ABCDEF · A12345 · 1234A5 · 1A2345</text>
+<path class="arrow" d="M385,430 L500,430"/>
+<text class="lbl" x="442" y="422" text-anchor="middle">no</text>
+<rect class="ok" x="40" y="530" width="400" height="70" rx="8"/>
+<text class="t" x="240" y="553" text-anchor="middle">válida</text>
+<text class="c" x="240" y="572" text-anchor="middle">{ placa, tipo, oficial, provisional }</text>
+<text class="s" x="240" y="590" text-anchor="middle">un tolerado sale con oficial: false</text>
+<rect class="bad" x="480" y="530" width="400" height="70" rx="8"/>
+<text class="t" x="680" y="553" text-anchor="middle">inválida</text>
+<text class="c" x="680" y="572" text-anchor="middle">null  ·  {:error, :formato_invalido}</text>
+<text class="s" x="680" y="590" text-anchor="middle">Ñ, E en ordinaria, más de 4 dígitos…</text>
+<path class="arrow" d="M690,460 L690,500 L240,500 L240,530"/>
+<text class="lbl" x="470" y="494" text-anchor="middle">coincide un tolerado</text>
+<path class="arrow" d="M260,470 L260,515 L680,515 L680,530"/>
+<text class="lbl" x="272" y="489" text-anchor="start">sí (estricto)</text>
+<path class="arrow" d="M100,380 L100,530"/>
+<text class="lbl" x="112" y="410" text-anchor="start">coincide un oficial</text>
+<rect class="acc" x="40" y="625" width="840" height="54" rx="8"/>
+<text class="t" x="460" y="648" text-anchor="middle">formatear</text>
+<text class="s" x="460" y="668" text-anchor="middle">guion solo en las oficiales: 3-3 (ABC-123) · 2-4 (AB-1234, 12-345P) · 3-4 (ABC-0123); las toleradas salen sin guion</text>
+<path class="arrow" d="M240,600 L240,625"/>
+</svg>
