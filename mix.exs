@@ -4,9 +4,12 @@ defmodule ExPlacaPeru.MixProject do
   def project do
     [
       app: :ex_placa_peru,
-      version: "0.1.0",
-      elixir: "~> 1.18",
-      deps: [{:ex_doc, "~> 0.26", only: :docs, runtime: false}],
+      version: "0.1.1",
+      elixir: "~> 1.17",
+      deps: [
+        {:jason, "~> 1.4", only: :test},
+        {:ex_doc, "~> 0.26", only: :docs, runtime: false}
+      ],
       name: "ExPlacaPeru",
       description: "Normalización, validación y clasificación de placas de rodaje de Perú.",
       package: [

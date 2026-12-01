@@ -86,10 +86,10 @@
     {
       "entrada": "A1B-234",
       "placa": "A1B234",
-      "tipo": "tolerado",
-      "oficial": false,
+      "tipo": "liviano_pesado",
+      "oficial": true,
       "provisional": false,
-      "formato": "A1B234"
+      "formato": "A1B-234"
     },
     {
       "entrada": "ABCDEF",
@@ -102,10 +102,10 @@
     {
       "entrada": "A12345",
       "placa": "A12345",
-      "tipo": "tolerado",
-      "oficial": false,
+      "tipo": "liviano_pesado",
+      "oficial": true,
       "provisional": false,
-      "formato": "A12345"
+      "formato": "A12-345"
     },
     {
       "entrada": "1234A5",
@@ -154,6 +154,22 @@
       "oficial": true,
       "provisional": true,
       "formato": "12-345E"
+    },
+    {
+      "entrada": "1BC123",
+      "placa": "1BC123",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "1BC123"
+    },
+    {
+      "entrada": "ABC01L",
+      "placa": "ABC01L",
+      "tipo": "tolerado",
+      "oficial": false,
+      "provisional": false,
+      "formato": "ABC01L"
     }
   ],
   "invalidas": [
@@ -173,18 +189,20 @@
     "1234-5Ñ"
   ],
   "estrictoInvalidas": [
-    "A1B234",
     "ABCDEF",
-    "A12345",
     "1234A5",
     "1A2345",
-    "123456"
+    "123456",
+    "1BC123",
+    "ABC01L"
   ],
   "estrictoValidas": [
     "ABC123",
     "AB1234",
     "ACB0000",
     "12345P",
-    "EEX123"
+    "EEX123",
+    "A1B234",
+    "A12345"
   ]
 }

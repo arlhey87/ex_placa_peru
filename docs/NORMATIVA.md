@@ -21,21 +21,30 @@ Regex sobre la placa normalizada (mayúsculas, sin guion ni espacios). La escrit
 
 | Tipo (`tipo`) | Ejemplos | Regex | Origen |
 |---|---|---|---|
-| `liviano_pesado` | `ABC-123`, `XYZ-999` | `^[A-DF-Z][A-Z]{2}[0-9]{3}$` | DS 017-2008 art. 9.2: 1.ª letra de zona (Anexo II), 2.ª y 3.ª letras, 3 dígitos |
+| `liviano_pesado` | `ABC-123`, `XYZ-999`, `A1B-234` | `^[A-DF-Z][A-Z0-9]{2}[0-9]{3}$` | DS 017-2008 art. 9.2: 1.ª letra de zona (Anexo II), 2.ª y 3.ª letras, 3 dígitos. Las series alfanuméricas (`A1B-234`) no figuran en el texto de 2008, que habla de «letras», pero circulan y se tratan como oficiales |
 | `menor_2008` | `AB-1234` | `^[A-DF-Z][A-Z][0-9]{4}$` | DS 017-2008 art. 9.1: 1.ª letra de zona, 2.ª letra, 4 dígitos |
 | `menor_nuevo` (provisional) | `ABC-0123`, `XYZ-0001`, `GBC-0123` | `^[A-DF-Z][A-Z]{2}[0-9]{4}$` | DS 021-2024 art. 9.1. Las 3 primeras son letras (sin la Ñ) y los 4 dígitos pueden empezar con cero |
 | `menor_excepcional` (provisional) | `12-345P`, `12-34AB`, `12-345E` | `^[0-9]{4}[0-9A-Z][A-Z]$` | RD 006-2026-MTC/18 num. 2.1: caracteres 1 a 4 numéricos, 5.º dígito o letra, 6.º letra de zona |
 | `especial` | `EPA-123`, `EEX-123`, `ERM-123`; de menores `EPA-1234` | `^E[A-Z]{2}[0-9]{3,4}$` | DS 017-2008 art. 10 y DS 021-2024 art. 10; 2.º y 3.º según el Anexo III |
-| `tolerado` | `A1B-234`, `ABCDEF`, `A12345`, `1234A5`, `1A2345` | ver el código | No respaldado por el texto leído; lo aceptaban sistemas existentes. `estricto` lo rechaza |
+| `tolerado` | `ABCDEF`, `ABC01L`, `1BC123`, `123456`, `1234A5`, `1A2345` | ver el código | No respaldado por el texto leído; lo aceptaban sistemas existentes. `estricto` lo rechaza |
 
 - **Primer carácter (zona registral, Anexo II):** cualquier letra salvo la `E` (reservada a las placas especiales) y la `Ñ`. Se aceptan las letras de reserva
   `G`, `J`, `N`, `O`, `Q`, `R` para no rechazar placas reales cuando se habiliten.
 - **Letras:** el alfabeto es A–Z sin la `Ñ`. El texto de la norma dice «27 letras con excepción de la Ñ» (son 26).
-- **Zonas (Anexo II):** A, B, C, D, F Lima y Callao; P Piura; M, K Chiclayo; S Moyobamba; L Iquitos; T Trujillo; U Pucallpa; H Huaraz; W Huancayo; X Cusco; Y Ica;
-  V Arequipa; Z Tacna; I Ayacucho.
+- **Zonas (Anexo II): el significado de la primera letra depende de cuándo se emitió la placa.** La librería **no** infiere la zona; si la necesitas, ten en cuenta que
+  el DS 021-2025-MTC suspendió el Anexo II nuevo hasta el 30-11-2026, así que hasta entonces rigió el de 2008, y que las letras se reutilizan con otro significado:
+  - **Anexo II de 2008** (livianos y pesados; las placas ya emitidas lo conservan): `A` Tumbes y Piura; `B` Lambayeque, Cajamarca y Amazonas; `C` San Martín, Loreto y Ucayali
+    (se distinguen por la 2.ª letra: A–H, I–Q, R–Z); `D` La Libertad; `F` Áncash; `G` Junín, Huánuco y Pasco; `H`, `I`, `J`, `K` Lima; `L` Cusco, Apurímac y Madre de Dios;
+    `M` Ica, Ayacucho y Huancavelica; `N` Arequipa; `O` Moquegua, Tacna y Puno; reserva `P` a `Z`. Para vehículos menores `Loreto` usa `P` y `Ucayali` `Q`. Extraído de un
+    texto con errores de codificación: confirma contra El Peruano antes de usarlo.
+  - **Anexo II del DS 021-2024-MTC** (rige al terminar la suspensión; se deduce desde el 01-12-2026): `A`, `B`, `C`, `D`, `F` Lima y Callao; `P` Piura; `M`, `K` Chiclayo; `S` Moyobamba;
+    `L` Iquitos; `T` Trujillo; `U` Pucallpa; `H` Huaraz; `W` Huancayo; `X` Cusco; `Y` Ica; `V` Arequipa; `Z` Tacna; `I` Ayacucho; reserva `G`, `J`, `N`, `O`, `Q`, `R`.
+  En ambos la `E` queda fuera: la norma la reserva a las placas especiales.
 - **Especiales, 2.º y 3.º carácter (Anexo III vigente):** exhibición `E` + {X, H, B, I, C, N, A, D, E, F}; rotativa `R` + {I, M, P, T, A, B, C, D, E, F, G}; policial `P` + {L, M, N};
   emergencia `U`; gracia (consular, diplomática, misión internacional, técnico-administrativo) `C`, `D`, `M`, `T`, `A`; temporal `Z`. La librería acepta cualquier par de letras porque
   los códigos de reserva cambian por resolución directorial.
+- **Ambigüedad sin guion:** una placa de 6 caracteres puede leerse de dos formas. `AB1234` es `AB-1234` (menor 2008) o `AB1-234` (serie alfanumérica de livianos); `A12345` es
+  `A12-345` o `A1-2345`. La librería los clasifica como `menor_2008` y `liviano_pesado` respectivamente y, al quitar el guion al normalizar, no distingue la intención.
 - **Convivencia:** los formatos de 6 y de 7 caracteres circulan a la vez; no se restringe por fecha de matrícula.
 - **Provisional** quiere decir que su vigencia no está cerrada por la norma: el de 7 caracteres se deduce vigente desde el 01-12-2026 y los excepcionales vencieron el 30-11-2026
   (no se halló prórroga posterior), pero las placas ya entregadas siguen circulando.

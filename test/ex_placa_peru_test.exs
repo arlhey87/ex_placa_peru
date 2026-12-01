@@ -1,7 +1,7 @@
 defmodule ExPlacaPeruTest do
   use ExUnit.Case, async: true
 
-  @v "test/support/vectores.json" |> File.read!() |> JSON.decode!()
+  @v "test/support/vectores.json" |> File.read!() |> Jason.decode!()
 
   test "normalizar" do
     for [entrada, esperado] <- @v["normalizar"] do

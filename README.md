@@ -4,14 +4,14 @@ Normalización, validación y clasificación de placas de rodaje de **Perú**. E
 Sin dependencias. Misma lógica y vectores que la lib Node `@arlhey87/placa-peru`.
 
 ## Instalación
-Requisitos: Elixir 1.18 o superior (usa el módulo `JSON` en las pruebas). Todavía no está en Hex: se instala desde GitHub.
+Requisitos: Elixir 1.17 o superior (probado en 1.17, 1.18 y 1.20), sin dependencias en tiempo de ejecución. Todavía no está en Hex: se instala desde GitHub.
 
 1. Añade la dependencia en `mix.exs`:
 
    ```elixir
    def deps do
      [
-       {:ex_placa_peru, github: "arlhey87/ex_placa_peru", tag: "0.1.0"}
+       {:ex_placa_peru, github: "arlhey87/ex_placa_peru", tag: "0.1.1"}
      ]
    end
    ```
@@ -23,8 +23,8 @@ Requisitos: Elixir 1.18 o superior (usa el módulo `JSON` en las pruebas). Todav
 ExPlacaPeru.normalizar(" abc-0123 ")           #=> "ABC0123"
 ExPlacaPeru.clasificar("ABC-0123")             #=> {:ok, %{placa: "ABC0123", tipo: :menor_nuevo, oficial: true, provisional: true}}
 ExPlacaPeru.clasificar("xx")                   #=> {:error, :formato_invalido}
-ExPlacaPeru.valida?("A1B234")                  #=> true  (tolerada)
-ExPlacaPeru.valida?("A1B234", estricto: true)  #=> false (solo formatos oficiales)
+ExPlacaPeru.valida?("ABCDEF")                  #=> true  (tolerada)
+ExPlacaPeru.valida?("ABCDEF", estricto: true)  #=> false (solo formatos oficiales)
 ExPlacaPeru.formatear("12345P")                #=> {:ok, "12-345P"}
 ```
 
@@ -56,12 +56,12 @@ Cómo se clasifica una placa (arriba) y cómo encajan los componentes (abajo). L
 ## Formatos reconocidos
 | Tipo | Ejemplos | Norma |
 |---|---|---|
-| `liviano_pesado` | `ABC-123` | DS 017-2008-MTC art. 9.2 |
+| `liviano_pesado` | `ABC-123`, `A1B-234` | DS 017-2008-MTC art. 9.2 (la serie alfanumérica no figura en el texto, pero circula) |
 | `menor_2008` | `AB-1234` | DS 017-2008-MTC art. 9.1 |
 | `menor_nuevo` (provisional) | `ABC-0123`, `XYZ-0001` | DS 021-2024-MTC art. 9.1 (categoría L, 7 caracteres) |
 | `menor_excepcional` (provisional) | `12-345P`, `12-34AB` | RD 006-2026-MTC/18 |
 | `especial` | `EPA-123`, `EEX-123`, `EPA-1234` | DS 017-2008-MTC art. 10 y DS 021-2024-MTC art. 10 |
-| `tolerado` | `A1B-234`, `ABCDEF`, `A12345`, `1234A5` | sin respaldo en el texto leído; `estricto` lo rechaza |
+| `tolerado` | `ABCDEF`, `ABC01L`, `123456`, `1234A5` | sin respaldo en el texto leído; `estricto` lo rechaza |
 
 `formatear` solo pone guion a las oficiales; las toleradas son ambiguas (3+3 o 2+4). El primer carácter de zona es cualquier letra salvo `E` y `Ñ`; los 4 dígitos
 del formato nuevo pueden empezar con cero. **Cronología de las normas, regex, zonas y documentos descargados: [`docs/NORMATIVA.md`](docs/NORMATIVA.md).**

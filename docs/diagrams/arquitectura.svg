@@ -39,13 +39,13 @@
 <text class="c" x="290" y="195" text-anchor="start">^E[A-Z]{2}[0-9]{3,4}$</text>
 <text class="s" x="560" y="195" text-anchor="start">EPA-123 · EPA-1234</text>
 <rect class="ok" x="60" y="212" width="800" height="36" rx="6"/>
-<text class="t" x="78" y="235" text-anchor="start">liviano_pesado</text>
-<text class="c" x="290" y="235" text-anchor="start">^[A-DF-Z][A-Z]{2}[0-9]{3}$</text>
-<text class="s" x="560" y="235" text-anchor="start">ABC-123</text>
+<text class="t" x="78" y="235" text-anchor="start">menor_2008</text>
+<text class="c" x="290" y="235" text-anchor="start">^[A-DF-Z][A-Z][0-9]{4}$</text>
+<text class="s" x="560" y="235" text-anchor="start">AB-1234</text>
 <rect class="ok" x="60" y="252" width="800" height="36" rx="6"/>
-<text class="t" x="78" y="275" text-anchor="start">menor_2008</text>
-<text class="c" x="290" y="275" text-anchor="start">^[A-DF-Z][A-Z][0-9]{4}$</text>
-<text class="s" x="560" y="275" text-anchor="start">AB-1234</text>
+<text class="t" x="78" y="275" text-anchor="start">liviano_pesado</text>
+<text class="c" x="290" y="275" text-anchor="start">^[A-DF-Z][A-Z0-9]{2}[0-9]{3}$</text>
+<text class="s" x="560" y="275" text-anchor="start">ABC-123 · A1B-234</text>
 <rect class="warn" x="60" y="292" width="800" height="36" rx="6"/>
 <text class="t" x="78" y="315" text-anchor="start">menor_nuevo</text>
 <text class="c" x="290" y="315" text-anchor="start">^[A-DF-Z][A-Z]{2}[0-9]{4}$</text>
@@ -62,7 +62,7 @@
 <text class="lbl" x="330" y="392" text-anchor="middle">sin coincidencia</text>
 <rect class="box" x="500" y="400" width="380" height="60" rx="8"/>
 <text class="t" x="690" y="423" text-anchor="middle">tolerados (5 formas de uso extendido)</text>
-<text class="s" x="690" y="443" text-anchor="middle">A1B-234 · ABCDEF · A12345 · 1234A5 · 1A2345</text>
+<text class="s" x="690" y="443" text-anchor="middle">ABCDEF · ABC01L · 1BC123 · 1234A5 · 1A2345</text>
 <path class="arrow" d="M385,430 L500,430"/>
 <text class="lbl" x="442" y="422" text-anchor="middle">no</text>
 <rect class="ok" x="40" y="530" width="400" height="70" rx="8"/>

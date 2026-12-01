@@ -11,8 +11,10 @@ defmodule ExPlacaPeru do
   # Orden = prioridad: {tipo, regex, grupos, provisional}
   @oficiales [
     {:especial, ~r/^E[A-Z]{2}[0-9]{3,4}$/, nil, false},
-    {:liviano_pesado, ~r/^[A-DF-Z][A-Z]{2}[0-9]{3}$/, 3, false},
     {:menor_2008, ~r/^[A-DF-Z][A-Z][0-9]{4}$/, 2, false},
+    # AB1234 encaja como menor_2008 y como serie alfanumérica de liviano (AB1-234): sin guion no se distinguen y gana menor_2008.
+    # El art. 9.2 de 2008 habla de letras en el 2.º y 3.er carácter; las series alfanuméricas (A1B-234) circulan y se tratan como oficiales.
+    {:liviano_pesado, ~r/^[A-DF-Z][A-Z0-9]{2}[0-9]{3}$/, 3, false},
     # 3+4 de la categoría L: suspendido hasta el 30-11-2026; se deduce vigente desde el 01-12-2026.
     {:menor_nuevo, ~r/^[A-DF-Z][A-Z]{2}[0-9]{4}$/, 3, true},
     # Excepcionales de menores (RD 006-2026-MTC/18): NN-NNXL; el 6.º es una letra de zona y se acepta cualquiera. Prorrogadas hasta el 30-11-2026.
